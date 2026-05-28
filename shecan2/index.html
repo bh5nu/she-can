@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>She Can Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,400&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff8f4; --fg: #1c0a00; --muted: #7a4a30;
+    --accent: #d95f2b; --light: #fce8d8; --card: #fff;
+    --border: #f0d0ba;
+  }
+  [data-theme="dark"] {
+    --bg: #160800; --fg: #fdeede; --muted: #c4875a;
+    --accent: #f07040; --light: #2a1200; --card: #1e0e04;
+    --border: #3a1e08;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 6%; position: sticky; top: 0; z-index: 99;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  .brand { font-family: 'Lora', serif; font-size: 1.3rem; color: var(--accent); }
+  .brand span { color: var(--fg); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: .88rem; font-weight: 600; color: var(--muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .theme-btn {
+    background: var(--light); border: 1px solid var(--border);
+    border-radius: 50px; padding: .35rem .8rem; cursor: pointer; font-size: .95rem;
+  }
+
+  /* HERO */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 3rem;
+    padding: 5rem 6% 4rem;
+  }
+  .hero-text h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.2; margin-bottom: 1.2rem;
+    animation: fadeUp .7s both;
+  }
+  .hero-text h1 em { font-style: italic; color: var(--accent); }
+  .hero-text p {
+    color: var(--muted); line-height: 1.8; font-size: .98rem;
+    max-width: 440px; margin-bottom: 2rem;
+    animation: fadeUp .7s .15s both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--accent); color: #fff;
+    padding: .85rem 2rem; border-radius: 50px;
+    font-weight: 600; font-size: .92rem; border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    animation: fadeUp .7s .3s both;
+    box-shadow: 0 6px 20px rgba(217,95,43,.25);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(217,95,43,.35); }
+  .hero-img {
+    border-radius: 2rem; overflow: hidden; aspect-ratio: 4/5;
+    box-shadow: 0 20px 60px rgba(217,95,43,.15);
+    animation: fadeLeft .8s .2s both;
+  }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .hero-img:hover img { transform: scale(1.04); }
+
+  /* ABOUT */
+  .about {
+    background: var(--light); padding: 5rem 6%;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start;
+  }
+  .section-tag {
+    font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 2px; background: var(--accent); display: block; }
+  .about-left h2 {
+    font-family: 'Lora', serif; font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.25; margin-top: .8rem;
+  }
+  .about-right p { color: var(--muted); line-height: 1.85; font-size: .96rem; margin-bottom: 1.2rem; }
+  .pillars { display: flex; flex-direction: column; gap: .75rem; margin-top: .5rem; }
+  .pillar {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 1rem; padding: 1rem 1.2rem;
+    transition: transform .2s;
+  }
+  .pillar:hover { transform: translateX(5px); }
+  .pillar-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .pillar strong { font-size: .88rem; display: block; margin-bottom: .2rem; }
+  .pillar span { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    background: var(--fg); color: rgba(255,255,255,.6);
+    padding: 2.5rem 6%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .foot-brand { font-family: 'Lora', serif; font-size: 1.1rem; color: var(--accent); }
+  .foot-brand span { color: rgba(255,255,255,.85); }
+  footer p { font-size: .82rem; }
+  footer a { color: rgba(255,255,255,.5); margin: 0 .6rem; font-size: .82rem; transition: color .2s; }
+  footer a:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.on { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 3rem 6% 2.5rem; }
+    .hero-img { max-width: 380px; margin: 0 auto; width: 100%; }
+    .about { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">She<span>Can Foundation</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+  <button class="theme-btn" id="themeBtn">🌙</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Global Vision,<br><em>Local Action</em></h1>
+    <h4>"Together, we can break down barriers and empower women. At She Can Foundation, we believe that if we all do our part, there is no challenge too great to overcome. Join us in our mission to create a world where every woman has the opportunity to thrive and succeed."</h4>
+    <a href="mailto:contact@shecancfoundation.org" class="btn">
+      ♥ &nbsp;Support Our Mission
+    </a>
+  </div>
+  <div class="hero-img">
+    <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/Aq2NJ23MzBH2rx2j/she-YlenJon1O7ieeEoa.jpg" alt="Empowered woman"/>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <div class="section-tag">About Us</div>
+    <h2>We Walk With Women Every Step of the Way</h2>
+  </div>
+  <div class="about-right reveal">
+    <p>She Can Foundation is a non-profit organisation dedicated to the empowerment of women and girls. We believe that when a woman is given the right opportunity, she can transform not just her own life but her entire community.</p>
+    <p>Through ground-level programs in education, livelihood, and health, we work alongside women — not just for them.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">📚</div>
+        <div>
+          <strong>Education & Literacy</strong>
+          <span>Helping women and girls access quality education and build essential life skills.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌱</div>
+        <div>
+          <strong>Livelihood & Skills</strong>
+          <span>Vocational training and financial support to help women become self-reliant.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <div>
+          <strong>Community & Health</strong>
+          <span>Safe spaces, peer networks, and health awareness programs for lasting well-being.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="foot-brand">She<span>Can Foundation</span></div>
+  <p>© 2024 She Can Foundation. All rights reserved.</p>
+  <div>
+    <a href="#">Privacy Policy</a>
+    <a href="mailto:contact@shecancfoundation.org">Contact Us</a>
+    <a href="#">Donate</a>
+  </div>
+</footer>
+
+<script>
+  // Dark mode
+  document.getElementById('themeBtn').addEventListener('click', function() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    this.textContent = dark ? '🌙' : '☀️';
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
